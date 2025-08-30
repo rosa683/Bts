@@ -1,0 +1,18 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/>import React, { useState } from "react"; import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
+
+const questions = [ { question: "Qual é a capital do Brasil?", options: ["São Paulo", "Brasília", "Rio de Janeiro", "Salvador"], answer: "Brasília", }, { question: "Quem pintou a Mona Lisa?", options: ["Leonardo da Vinci", "Michelangelo", "Van Gogh", "Picasso"], answer: "Leonardo da Vinci", }, { question: "Quanto é 5 x 6?", options: ["30", "35", "25", "20"], answer: "30", }, ];
+
+export default function App() { const [current, setCurrent] = useState(0); const [score, setScore] = useState(0); const [finished, setFinished] = useState(false);
+
+const handleAnswer = (option) => { if (option === questions[current].answer) { setScore(score + 1); }
+
+if (current + 1 < questions.length) {
+  setCurrent(current + 1);
+} else {
+  setFinished(true);
+}
+
+};
+
+return ( <View style={styles.container}> {finished ? ( <Text style={styles.result}>Você acertou {score} de {questions.length}!</Text> ) : ( <View style={styles.quizBox}> <Text style={styles.question}>{questions[current].question}</Text> {questions[current].options.map((option, index) => ( <TouchableOpacity key={index} style={styles.optionButton} onPress={() => handleAnswer(option)} > <Text style={styles.optionText}>{option}</Text>
+
